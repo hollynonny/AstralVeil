@@ -4,7 +4,7 @@ namespace BossFol.CrystalGuardian
 {
     public class CrystalGuardianChillState : BossState<CrystalGuardianController>
     {
-        private const float Timer = 1.0f;
+        private const float Timer = 1.5f;
         private float _timer;
         
         public CrystalGuardianChillState(CrystalGuardianController controller) : base(controller)
@@ -13,6 +13,7 @@ namespace BossFol.CrystalGuardian
         public override void Enter()
         {
             Animator.SetBool(CrystalGuardianController.ChillHash, true);
+            Controller.ResetCombo();
             _timer = Timer;
         }
 
@@ -30,7 +31,7 @@ namespace BossFol.CrystalGuardian
 
         public override void Exit()
         {
-            Animator.SetBool(CrystalGuardianController.ChillHash, true);
+            Animator.SetBool(CrystalGuardianController.ChillHash, false);
             
         }
     }

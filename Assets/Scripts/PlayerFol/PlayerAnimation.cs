@@ -8,6 +8,7 @@ namespace PlayerFol
         private static readonly int YForceHash = Animator.StringToHash("YForce");
         private static readonly int IsDashingHash = Animator.StringToHash("IsDashing");
         private static readonly int IsWalling = Animator.StringToHash("IsWalling");
+        private static readonly int IsClimbing = Animator.StringToHash("IsClimbing");
         
         private SpriteRenderer _spriteRenderer;
         private Animator _anim;
@@ -52,6 +53,11 @@ namespace PlayerFol
         public void SetWallingAnimation(bool isWalling)
         {
             _anim.SetBool(IsWalling, isWalling);
+        }
+
+        public void SetEdgeClimbingAnimation(bool isClimbing)
+        {
+            _anim.SetBool(IsClimbing, isClimbing);
         }
 
         public void SetDefaultMaterial()

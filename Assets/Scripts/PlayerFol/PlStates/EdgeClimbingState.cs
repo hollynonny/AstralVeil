@@ -1,3 +1,4 @@
+using Managers;
 using UnityEngine;
 
 namespace PlayerFol.PlStates
@@ -5,8 +6,9 @@ namespace PlayerFol.PlStates
     public class EdgeClimbingState : PlayerState
     {
         private Vector2 _targetPos;
-        
-        public EdgeClimbingState(PlayerMovement movement) : base(movement) {}
+
+        public EdgeClimbingState(PlayerMovement movement) : base(movement)
+        { }
 
         public override void Enter()
         {
@@ -22,7 +24,8 @@ namespace PlayerFol.PlStates
                 return;
             }
 
-
+            Movement.Player.SetAnimationEdgeClimb(true);
+            
             Movement.StartEdgeClimbingState();
         }
 
@@ -52,6 +55,8 @@ namespace PlayerFol.PlStates
             Movement.PlayerData.Rigidbody.bodyType = RigidbodyType2D.Dynamic;
             Movement.PlayerData.Collider.enabled = true;
             Movement.TurnOnGravity();
+            
+            Movement.Player.SetAnimationEdgeClimb(false);
         }
     }
 }

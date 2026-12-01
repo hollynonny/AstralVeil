@@ -11,6 +11,8 @@ namespace PlayerFol
     {
         #region Variables
         
+        public Player Player { get; private set; }
+        
         public PlayerData PlayerData { get; private set; }
         public PlayerStates PlayerStates { get; private set; }
         public PlayerFlags PlayerFlags { get; private set; }
@@ -31,9 +33,11 @@ namespace PlayerFol
 
         #region Constructor
         
-        public PlayerMovement(Rigidbody2D rb, Transform playerTransform, Transform groundCheckPoint,
+        public PlayerMovement(Player player, Rigidbody2D rb, Transform playerTransform, Transform groundCheckPoint,
             BoxCollider2D bc, Camera camera, ParticleSystem pS, HitBoxCollider hitBox, Transform graphicsTransform)
         {
+            Player = player;
+            
             PlayerData = new PlayerData(playerTransform, groundCheckPoint, rb, bc, camera, hitBox, graphicsTransform);
             PlayerStates = new PlayerStates(this, pS);
             PlayerFlags = new PlayerFlags();

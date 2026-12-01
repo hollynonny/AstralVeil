@@ -92,13 +92,18 @@ namespace BossFol.StoneGolem
             PhaseSettings s = CurrentPhase;
             
             AttackCombo++;
+
+            float handWeight = s.GetWeight("handWeight");
+            float rightHandWeight = s.GetWeight("rightHandWeight");
+            float earthquakeWeight = s.GetWeight("earthquakeWeight");
+            float bulgaWeight = s.GetWeight("bulgaWeight");
             
             (BossState state, float weight)[] pool =
             {
-                (States.HandAttack, s.handWeight),
-                (States.RightHandAttack, s.rightHandWeight),
-                (States.EarthquakeAttack, s.earthquakeWeight),
-                (States.BulgaAttack, s.bulgaWeight)
+                (States.HandAttack, handWeight),
+                (States.RightHandAttack, rightHandWeight),
+                (States.EarthquakeAttack, earthquakeWeight),
+                (States.BulgaAttack, bulgaWeight)
             };
 
             float total = 0.0f;

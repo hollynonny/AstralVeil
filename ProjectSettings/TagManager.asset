@@ -9,6 +9,7 @@ TagManager:
   - DeathAir
   - Chaser
   - StoneGolem
+  - CrystalGuardian
   layers:
   - Default
   - TransparentFX

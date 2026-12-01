@@ -66,7 +66,6 @@ namespace BossFol
             if (newPhase == Phase) return;
             
             Phase = newPhase;
-            Debug.Log($"Phase changed to {newPhase}");
             PhaseChanged?.Invoke(newPhase);
         }
     }

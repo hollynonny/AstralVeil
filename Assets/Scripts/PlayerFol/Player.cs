@@ -49,7 +49,8 @@ namespace PlayerFol
             _playerAnimation = GetComponentInChildren<PlayerAnimation>();
             _graphicsTransform = _playerAnimation.gameObject.transform;
             
-            _playerMovement = new PlayerMovement(_rb, this.transform, groundCheckPoint, bc, cam, pS, hitBox, _graphicsTransform);
+            _playerMovement = new PlayerMovement(
+                this, _rb, this.transform, groundCheckPoint, bc, cam, pS, hitBox, _graphicsTransform);
         }
         
         #endregion
@@ -216,6 +217,11 @@ namespace PlayerFol
             Revive();
             
             CameraEffects.Instance.StopEmitting();
+        }
+
+        public void SetAnimationEdgeClimb(bool isClimbing)
+        {
+            _playerAnimation.SetEdgeClimbingAnimation(isClimbing);
         }
     }
 }
